@@ -1,0 +1,13 @@
+[project]
+name = "portfolio-2027-hub"
+version = "0.1.0"
+description = "Central governance hub, roadmap, and validator for the 2027 365-day Software Engineering Portfolio."
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
