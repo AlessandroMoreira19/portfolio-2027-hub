@@ -27,8 +27,8 @@ Para impedir desvios de escopo, links quebrados ou inconsistências de status ao
 
 - **Matriz anual auditável ([`ROADMAP-2027.md`](./ROADMAP-2027.md)):** cronograma técnico dos 12 projetos mensais, escopo arquitetural, histórico de fases e registro de contingências e ADRs.
 - **Protocolo operacional estrito ([`AGENTS.md`](./AGENTS.md)):** regras inegociáveis de governança (commits atômicos semânticos, Draft PRs estruturados, testes obrigatórios antes do push e identidade Git verificada) para as Fases `0` a `4`.
-- **Validador estrutural de governança ([`scripts/validate_hub.py`](./scripts/validate_hub.py)):** CLI que verifica cabeçalhos obrigatórios, integridade das 12 linhas mensais, invariantes entre status (`Planejado`, `Em andamento`, `Concluído`) e URLs de repositório, elementos mandatórios do protocolo e resolução em disco de todos os links Markdown relativos.
-- **Suíte de testes e CI automatizado ([`tests/test_validate_hub.py`](./tests/test_validate_hub.py) e [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)):** cobertura de cenários válidos e casos de borda integrada ao linter `Ruff`.
+- **Validador estrutural de governança (`scripts/validate_hub.py`):** CLI que verifica cabeçalhos obrigatórios, integridade das 12 linhas mensais, invariantes entre status (`Planejado`, `Em andamento`, `Concluído`) e URLs de repositório, elementos mandatórios do protocolo e resolução em disco de todos os links Markdown relativos.
+- **Suíte de testes e CI automatizado (`tests/test_validate_hub.py` e `.github/workflows/ci.yml`):** cobertura de cenários válidos e casos de borda integrada ao linter `Ruff`.
 
 ---
 
