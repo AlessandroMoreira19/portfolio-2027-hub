@@ -213,12 +213,49 @@ def validate_relative_markdown_links(root: Path) -> list[str]:
     return errors
 
 
+REQUIRED_ADR_SECTIONS: tuple[str, ...] = (
+    "# ADR-",
+    "- **Status:**",
+    "- **Data:**",
+    "## 1. Contexto",
+    "## 2. Decisão",
+    "## 3. Consequências",
+)
+ADR_FILENAME_PATTERN = re.compile(r"^ADR-\d{4}-[a-z0-9-]+\.md$")
+
+
+def validate_adrs(root: Path) -> list[str]:
+    """Validate that all Architecture Decision Records follow required structure."""
+    errors: list[str] = []
+    adr_dir = root / "docs" / "adr"
+    if not adr_dir.exists():
+        return errors
+
+    for adr_file in sorted(adr_dir.glob("*.md")):
+        if not ADR_FILENAME_PATTERN.match(adr_file.name):
+            errors.append(
+                f"ADR filename '{adr_file.name}' does not match pattern "
+                "'ADR-XXXX-kebab-case.md'."
+            )
+            continue
+
+        content = adr_file.read_text(encoding="utf-8")
+        for section in REQUIRED_ADR_SECTIONS:
+            if section not in content:
+                errors.append(
+                    f"ADR '{adr_file.name}' is missing mandatory section: '{section}'"
+                )
+
+    return errors
+
+
 def validate_hub(root: Path) -> list[str]:
     """Run all hub structural and governance validations against root."""
     errors: list[str] = []
     errors.extend(validate_roadmap(root / "ROADMAP-2027.md"))
     errors.extend(validate_agents_protocol(root / "AGENTS.md"))
     errors.extend(validate_relative_markdown_links(root))
+    errors.extend(validate_adrs(root))
     return errors
 
 

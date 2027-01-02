@@ -7,7 +7,7 @@
 - **Repositório Central:** `AlessandroMoreira19/portfolio-2027-hub`
 - **Protocolo de Execução:** [`AGENTS.md`](./AGENTS.md)
 - **Fuso Horário Oficial:** `America/Sao_Paulo` (`UTC-03:00`)
-- **Fase Atual:** `Fase 1 — Kickoff Mensal (01/01/2027)`
+- **Fase Atual:** `Fase 2 — Entrega Diária (02/01/2027)`
 - **Mês Ativo:** `01 — Janeiro (ledger-api-2027)`
 
 ---
@@ -16,7 +16,7 @@
 
 | # | Mês | Projeto | Repositório | Stack & Foco Técnico | Status | Resumo / Entregas |
 | :-: | :--- | :--- | :--- | :--- | :---: | :--- |
-| 01 | Janeiro | API de Ledger Financeiro com Idempotência | [`ledger-api-2027`](https://github.com/AlessandroMoreira19/ledger-api-2027) | PostgreSQL, transações ACID, locks de concorrência, chaves de idempotência e webhooks | Em andamento | Kickoff concluído em 01/01/2027: estrutura base, Docker, CI, 22 testes unitários e 31 issues planejadas |
+| 01 | Janeiro | API de Ledger Financeiro com Idempotência | [`ledger-api-2027`](https://github.com/AlessandroMoreira19/ledger-api-2027) | PostgreSQL, transações ACID, locks de concorrência, chaves de idempotência e webhooks | Em andamento | Kickoff em 01/01/2027 (estrutura, Docker, CI, 22 testes). Dia 02/01/2027: Issue #2 concluída (modelagem de contas, UUIDv4, ISO 4217, plano de contas, ciclo de vida e 30 testes). ADR-0001 indexado. |
 | 02 | Fevereiro | Rate Limiter e Fila de Jobs Distribuída | - | Token Bucket / Sliding Window, processamento assíncrono, retentativas com backoff exponencial e cache em memória | Planejado | Kickoff em 01/02/2027 (`distributed-rate-limiter-queue-2027`) |
 | 03 | Março | Dashboard Analítico de Alta Performance | - | Queries SQL otimizadas com índices, paginação por cursor, agregações rápidas e front-end em React/TypeScript | Planejado | Kickoff em 01/03/2027 (`high-perf-analytics-dashboard-2027`) |
 | 04 | Abril | Monitor de Uptime e Latência | - | Workers agendados monitorando APIs, cálculo de latência P95/P99, taxa de erro, histórico e alertas automáticos | Planejado | Kickoff em 01/04/2027 (`uptime-latency-monitor-2027`) |
@@ -112,6 +112,7 @@ Cada repositório mensal segue uma cadência estruturada de engenharia em 4 onda
 | :---: | :--- | :--- | :--- |
 | `2026-12-16` | Fase 0 — Preparação | Hub Central (`portfolio-2027-hub`) | Estruturação inicial do `ROADMAP-2027.md`, protocolo `AGENTS.md`, validador automatizado com suíte de testes e pipeline de CI via Draft PR em 3 commits atômicos. Repositório de Janeiro preservado para início estrito em `01/01/2027`. |
 | `2027-01-01` | Fase 1 — Kickoff Mensal | Mês 01 (`ledger-api-2027`) | Kickoff do Mês 01 concluído: repositório público criado no GitHub, arquitetura em Python/FastAPI/PostgreSQL, Docker multi-stage, suíte de 22 testes unitários/concorrência/idempotência/outbox 100% passando, pipeline de CI no GitHub Actions e 31 issues técnicas abertas para o ciclo de 4 semanas. |
+| `2027-01-02` | Fase 2 — Entrega Diária | Mês 01 (`ledger-api-2027`) | Issue #2 implementada localmente com 30 testes unitários passando. Contingência de escopo de token em sessão headless formalizada no ADR-0001 com validação automatizada e submissão de Draft PR no hub central. |
 
 ---
 
@@ -119,4 +120,7 @@ Cada repositório mensal segue uma cadência estruturada de engenharia em 4 onda
 
 > Sempre que a **Regra de Contingência** da Fase 2 for acionada por bloqueio técnico externo ou de build no repositório mensal, o diagnóstico técnico e o respectivo Architecture Decision Record (ADR) devem ser indexados nesta seção.
 
-_Nenhuma contingência registrada até o momento._
+| ADR | Data | Título | Status | Resumo Técnico |
+| :---: | :---: | :--- | :---: | :--- |
+| [`ADR-0001`](./docs/adr/ADR-0001-scheduled-token-scoping.md) | `2027-01-02` | Gestão de Escopo de Tokens de Integração GitHub em Sessões Agendadas Autônomas | Aceito | Protocolo de continuidade para contornar restrição de escopo de tokens de integração gerados pelo GitHub App em sessões headless de repositórios criados dinamicamente, mantendo a integridade da suíte de testes no repositório mensal e submetendo a governança/ADR no hub central. |
+

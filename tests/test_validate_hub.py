@@ -22,6 +22,10 @@ class ValidateHubTestCase(unittest.TestCase):
         self.fixture_root = Path(self._tmp_dir.name)
         for filename in ("README.md", "ROADMAP-2027.md", "AGENTS.md"):
             shutil.copy2(REPO_ROOT / filename, self.fixture_root / filename)
+        for folder in ("docs", "scripts", "tests"):
+            src = REPO_ROOT / folder
+            if src.exists():
+                shutil.copytree(src, self.fixture_root / folder)
 
     def tearDown(self) -> None:
         self._tmp_dir.cleanup()
@@ -145,6 +149,34 @@ class ValidateHubTestCase(unittest.TestCase):
             exit_fail = validate_hub.main(["--root", str(self.fixture_root)])
         self.assertEqual(exit_fail, 1)
         self.assertIn("[ERROR]", stderr_buf.getvalue())
+
+
+    def test_adrs_validation_passes_on_live_repo(self) -> None:
+        errors = validate_hub.validate_adrs(REPO_ROOT)
+        self.assertEqual(errors, [])
+
+    def test_adrs_validation_detects_invalid_filename(self) -> None:
+        adr_dir = self.fixture_root / "docs" / "adr"
+        adr_dir.mkdir(parents=True, exist_ok=True)
+        bad_file = adr_dir / "bad-name.md"
+        bad_file.write_text("# Invalid Name\n", encoding="utf-8")
+
+        errors = validate_hub.validate_adrs(self.fixture_root)
+        self.assertTrue(any("does not match pattern" in err for err in errors))
+
+    def test_adrs_validation_detects_missing_mandatory_section(self) -> None:
+        adr_dir = self.fixture_root / "docs" / "adr"
+        adr_dir.mkdir(parents=True, exist_ok=True)
+        bad_adr = adr_dir / "ADR-0002-test-incomplete.md"
+        bad_adr.write_text(
+            "# ADR-0002: Incomplete\n- **Status:** Aceito\n",
+            encoding="utf-8",
+        )
+
+        errors = validate_hub.validate_adrs(self.fixture_root)
+        self.assertTrue(
+            any("missing mandatory section: '## 1. Contexto'" in err for err in errors)
+        )
 
 
 if __name__ == "__main__":
