@@ -7,8 +7,8 @@
 - **Repositório Central:** `AlessandroMoreira19/portfolio-2027-hub`
 - **Protocolo de Execução:** [`AGENTS.md`](./AGENTS.md)
 - **Fuso Horário Oficial:** `America/Sao_Paulo` (`UTC-03:00`)
-- **Fase Atual:** `Fase 0 — Preparação (Antes de 01/01/2027)`
-- **Mês Ativo:** Nenhum (início do Mês 01 programado estritamente para `01/01/2027`)
+- **Fase Atual:** `Fase 1 — Kickoff Mensal (01/01/2027)`
+- **Mês Ativo:** `01 — Janeiro (ledger-api-2027)`
 
 ---
 
@@ -16,7 +16,7 @@
 
 | # | Mês | Projeto | Repositório | Stack & Foco Técnico | Status | Resumo / Entregas |
 | :-: | :--- | :--- | :--- | :--- | :---: | :--- |
-| 01 | Janeiro | API de Ledger Financeiro com Idempotência | - | PostgreSQL, transações ACID, locks de concorrência, chaves de idempotência e webhooks | Planejado | Kickoff em 01/01/2027 (`ledger-api-2027`) |
+| 01 | Janeiro | API de Ledger Financeiro com Idempotência | [`ledger-api-2027`](https://github.com/AlessandroMoreira19/ledger-api-2027) | PostgreSQL, transações ACID, locks de concorrência, chaves de idempotência e webhooks | Em andamento | Kickoff concluído em 01/01/2027: estrutura base, Docker, CI, 22 testes unitários e 31 issues planejadas |
 | 02 | Fevereiro | Rate Limiter e Fila de Jobs Distribuída | - | Token Bucket / Sliding Window, processamento assíncrono, retentativas com backoff exponencial e cache em memória | Planejado | Kickoff em 01/02/2027 (`distributed-rate-limiter-queue-2027`) |
 | 03 | Março | Dashboard Analítico de Alta Performance | - | Queries SQL otimizadas com índices, paginação por cursor, agregações rápidas e front-end em React/TypeScript | Planejado | Kickoff em 01/03/2027 (`high-perf-analytics-dashboard-2027`) |
 | 04 | Abril | Monitor de Uptime e Latência | - | Workers agendados monitorando APIs, cálculo de latência P95/P99, taxa de erro, histórico e alertas automáticos | Planejado | Kickoff em 01/04/2027 (`uptime-latency-monitor-2027`) |
@@ -111,6 +111,7 @@ Cada repositório mensal segue uma cadência estruturada de engenharia em 4 onda
 | Data (`America/Sao_Paulo`) | Fase | Mês / Escopo | Evento Registrado |
 | :---: | :--- | :--- | :--- |
 | `2026-12-16` | Fase 0 — Preparação | Hub Central (`portfolio-2027-hub`) | Estruturação inicial do `ROADMAP-2027.md`, protocolo `AGENTS.md`, validador automatizado com suíte de testes e pipeline de CI via Draft PR em 3 commits atômicos. Repositório de Janeiro preservado para início estrito em `01/01/2027`. |
+| `2027-01-01` | Fase 1 — Kickoff Mensal | Mês 01 (`ledger-api-2027`) | Kickoff do Mês 01 concluído: repositório público criado no GitHub, arquitetura em Python/FastAPI/PostgreSQL, Docker multi-stage, suíte de 22 testes unitários/concorrência/idempotência/outbox 100% passando, pipeline de CI no GitHub Actions e 31 issues técnicas abertas para o ciclo de 4 semanas. |
 
 ---
 

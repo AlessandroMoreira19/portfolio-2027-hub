@@ -19,6 +19,9 @@
 
 O **Portfolio 2027 Hub** centraliza o planejamento técnico, o protocolo operacional e a verificação estrutural contínua do ciclo anual de engenharia de software de `01/01/2027` a `31/12/2027` — cobrindo Backend Distribuído, Banco de Dados ACID, Front-End de Alta Performance, Observabilidade, Mobile Offline-First, Tempo Real, IA/RAG, Agentes com Guardrails, Segurança, Open Source, IaC/DevOps e Micro-SaaS.
 
+> [!NOTE]
+> **Mês Ativo (Janeiro / 2027):** [`ledger-api-2027`](https://github.com/AlessandroMoreira19/ledger-api-2027) — API de Ledger Financeiro com Idempotência (PostgreSQL, ACID, locks de concorrência, chaves de idempotência e webhooks). Kickoff concluído e 31 issues técnicas em andamento.
+
 Para impedir desvios de escopo, links quebrados ou inconsistências de status ao longo das atualizações diárias, o repositório conta com um validador próprio em **Python 3.12** (biblioteca padrão) executado automaticamente a cada push e Pull Request via **GitHub Actions**.
 
 ---

@@ -56,8 +56,8 @@ class ValidateHubTestCase(unittest.TestCase):
     def test_invalid_month_status_fails_validation(self) -> None:
         roadmap = self.fixture_root / "ROADMAP-2027.md"
         updated = roadmap.read_text(encoding="utf-8").replace(
-            "| Planejado | Kickoff em 01/01/2027",
-            "| Pausado | Kickoff em 01/01/2027",
+            "| Planejado | Kickoff em 01/02/2027",
+            "| Pausado | Kickoff em 01/02/2027",
             1,
         )
         roadmap.write_text(updated, encoding="utf-8")
@@ -68,26 +68,26 @@ class ValidateHubTestCase(unittest.TestCase):
     def test_in_progress_and_completed_require_valid_github_repo_link(self) -> None:
         roadmap = self.fixture_root / "ROADMAP-2027.md"
         original = roadmap.read_text(encoding="utf-8")
-        jan_stack = (
-            "PostgreSQL, transações ACID, locks de concorrência, "
-            "chaves de idempotência e webhooks"
+        feb_stack = (
+            "Token Bucket / Sliding Window, processamento assíncrono, "
+            "retentativas com backoff exponencial e cache em memória"
         )
-        repo_md = "[ledger-api-2027](https://github.com/AlessandroMoreira19/ledger-api-2027)"
+        repo_md = "[distributed-rate-limiter-queue-2027](https://github.com/AlessandroMoreira19/distributed-rate-limiter-queue-2027)"
 
         without_repo = original.replace(
-            f"| - | {jan_stack} | Planejado |",
-            f"| - | {jan_stack} | Em andamento |",
+            f"| - | {feb_stack} | Planejado |",
+            f"| - | {feb_stack} | Em andamento |",
             1,
         )
         roadmap.write_text(without_repo, encoding="utf-8")
         errors = validate_hub.validate_roadmap(roadmap)
         self.assertTrue(
-            any("Month Janeiro with status 'Em andamento'" in err for err in errors)
+            any("Month Fevereiro with status 'Em andamento'" in err for err in errors)
         )
 
         with_valid_repo = original.replace(
-            f"| - | {jan_stack} | Planejado |",
-            f"| {repo_md} | {jan_stack} | Em andamento |",
+            f"| - | {feb_stack} | Planejado |",
+            f"| {repo_md} | {feb_stack} | Em andamento |",
             1,
         )
         roadmap.write_text(with_valid_repo, encoding="utf-8")
@@ -95,17 +95,17 @@ class ValidateHubTestCase(unittest.TestCase):
 
     def test_planned_month_cannot_prematurely_reference_active_repo(self) -> None:
         roadmap = self.fixture_root / "ROADMAP-2027.md"
-        jan_prefix = "| 01 | Janeiro | API de Ledger Financeiro com Idempotência |"
-        repo_url = "https://github.com/AlessandroMoreira19/ledger-api-2027"
+        feb_prefix = "| 02 | Fevereiro | Rate Limiter e Fila de Jobs Distribuída |"
+        repo_url = "https://github.com/AlessandroMoreira19/distributed-rate-limiter-queue-2027"
         premature = roadmap.read_text(encoding="utf-8").replace(
-            f"{jan_prefix} - |",
-            f"{jan_prefix} {repo_url} |",
+            f"{feb_prefix} - |",
+            f"{feb_prefix} {repo_url} |",
             1,
         )
         roadmap.write_text(premature, encoding="utf-8")
 
         errors = validate_hub.validate_roadmap(roadmap)
-        expected_msg = "Month Janeiro is 'Planejado' and must keep repository as '-'"
+        expected_msg = "Month Fevereiro is 'Planejado' and must keep repository as '-'"
         self.assertTrue(any(expected_msg in err for err in errors))
 
     def test_agents_missing_author_email_or_phase_fails(self) -> None:
